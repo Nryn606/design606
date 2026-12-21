@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dwelling — House Design Concepts</title>
+<style>
+  :root{--ink:#21352e;--muted:#718078;--paper:#f5f5ef;--card:#fff;
+    --green:#315e4a;--line:#dfe5de;--accent:#d6e6d7;--gold:#e6bd74}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+  button,input,select,textarea{font:inherit}
+  .shell{max-width:1120px;margin:auto;padding:24px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}
+  .brand{font-weight:800;letter-spacing:.08em;font-size:.9rem}
+  .brand span{color:var(--green)}
+  .badge{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted);font-size:.82rem}
+  .hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px;margin-bottom:24px}
+  h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.03;letter-spacing:-.05em;margin:8px 0}
+  .eyebrow{color:var(--green);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  .intro{color:var(--muted);max-width:620px;margin:12px 0 0}
+  .panel,.results{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin:18px 0}
+  .section-title{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:1.15rem}
+  .num{background:var(--accent);color:var(--green);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:.85rem}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .field{min-width:0}
+  .field.full{grid-column:1/-1}
+  label,.label{display:block;font-weight:650;font-size:.9rem;margin-bottom:6px}
+  .hint{font-size:.78rem;color:var(--muted);margin-top:5px}
+  input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink)}
+  textarea{resize:vertical;min-height:78px}
+  input:focus,select:focus,textarea:focus{outline:2px solid #94b89e;border-color:transparent}
+  .inline{display:flex;gap:8px}
+  .inline>*{flex:1;min-width:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{position:relative}
+  .chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+  .chip span{display:block;padding:8px 12px;border:1px solid var(--line);border-radius:99px;font-size:.86rem;cursor:pointer}
+  .chip input:checked+span{background:var(--green);border-color:var(--green);color:white}
+  .styles{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+  .style{position:relative}
+  .style input{position:absolute;opacity:0}
+  .style span{display:block;text-align:center;border:1px solid var(--line);border-radius:12px;padding:12px 6px;cursor:pointer;font-size:.83rem}
+  .style input:checked+span{border-color:var(--green);background:#edf4ed;color:var(--green);font-weight:700}
+  .style .icon{display:block;font-size:1.3rem;margin-bottom:4px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  button{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}
+  .primary{background:var(--green);color:white}
+  .secondary{background:#edf2ed;color:var(--green)}
+  .quiet{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  button:hover{filter:brightness(.96)}
+  .ai-box{background:#f5f8f4;border:1px dashed #bacbbc;border-radius:12px;padding:15px;margin-top:18px}
+  .ai-box summary{font-weight:700;cursor:pointer}
+  .ai-controls{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:12px}
+  .warning{font-size:.8rem;color:var(--muted);margin:9px 0 0}
+  .results{display:none}
+  .result-head{display:flex;justify-content:space-between;align-items:start;gap:14px}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+  .concept{border:1px solid var(--line);border-radius:16px;padding:17px;background:#fff}
+  .concept .tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--green);font-weight:800}
+  .concept h3{margin:7px 0 8px;font-size:1.1rem}
+  .concept p{color:#56665d;font-size:.9rem}
+  .concept ul{padding-left:18px;color:#56665d;font-size:.85rem}
+  .note{padding:14px;background:#fff8e9;border-radius:12px;color:#67502a;font-size:.84rem;margin-top:16px}
+  .refs{font-size:.85rem;color:var(--muted);padding-left:19px}
+  .refs a{color:var(--green)}
+  footer{color:var(--muted);font-size:.78rem;padding:8px 2px 28px}
+  @media(max-width:700px){
+    .shell{padding:16px}.hero{grid-template-columns:1fr}.badge{justify-self:start}
+    .panel,.results{padding:18px}.grid{grid-template-columns:1fr}
+    .field.full{grid-column:auto}.styles{grid-template-columns:repeat(2,1fr)}
+    .cards{grid-template-columns:1fr}.ai-controls{grid-template-columns:1fr}
+    .result-head{display:block}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand">DWELLING<span> / CONCEPT STUDIO</span></div>
+    <div class="badge">Early-stage design exploration</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">A better starting point for home design</div>
+      <h1>Shape a home<br>around your life.</h1>
+      <p class="intro">Share the essentials. Explore three different layout directions, save your brief, and share it with your architect or household.</p>
+    </div>
+  </section>
+
+  <form id="brief">
+    <section class="panel">
+      <h2 class="section-title"><span class="num">1</span> Site & orientation</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="plotWidth">Plot dimensions</label>
+          <div class="inline">
+            <input id="plotWidth" name="plotWidth" type="number" min="0" step="any" placeholder="Width">
+            <input id="plotLength" name="plotLength" type="number" min="0" step="any" placeholder="Length">
+            <select name="plotUnit" aria-label="Plot dimension unit"><option>ft</option><option>m</option></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="shape">Plot shape</label>
+          <select id="shape" name="shape">
+            <option>Rectangle</option><option>Square</option><option>Corner plot</option>
+            <option>Irregular</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="roadSide">Road access</label>
+          <select id="roadSide" name="roadSide">
+            <option>Not specified</option><option>North</option><option>East</option>
+            <option>South</option><option>West</option><option>Corner / two sides</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="facing">Preferred facing / orientation</label>
+          <select id="facing" name="facing">
+            <option>Not specified</option><option>North</option><option>East</option>
+            <option>South</option><option>West</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="slope">Site slope</label>
+          <select id="slope" name="slope">
+            <option>Mostly level</option><option>Slopes up from road</option>
+            <option>Slopes down from road</option><option>Cross-slope</option><option>Not sure</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="location">Location / climate notes</label>
+          <input id="location" name="location" placeholder="City/region or climate, if known">
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title"><span class="num">2</span> Home & rooms</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="builtArea">Approximate built-up area</label>
+          <div class="inline">
+            <input id="builtArea" name="builtArea" type="number" min="0" step="any" placeholder="e.g. 1800">
+            <select name="areaUnit" aria-label="Area unit"><option>sq ft</option><option>sq m</option></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="storeys">Number of storeys</label>
+          <select id="storeys" name="storeys">
+            <option>1</option><option>2</option><option>3</option><option>4+</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="plan">Plan type</label>
+          <select id="plan" name="plan">
+            <option>1BHK</option><option>2BHK</option><option selected>3BHK</option>
+            <option>4BHK</option><option>Custom</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bedrooms">Bedrooms (custom, optional)</label>
+          <input id="bedrooms" name="bedrooms" type="number" min="0" max="20" placeholder="Use plan type if blank">
+        </div>
+        <div class="field full">
+          <label>Preferred visual style</label>
+          <div class="styles">
+            <label class="style"><input type="radio" name="style" value="Modern" checked><span><i class="icon">▰</i>Modern</span></label>
+            <label class="style"><input type="radio" name="style" value="Contemporary"><span><i class="icon">◩</i>Contemporary</span></label>
+            <label class="style"><input type="radio" name="style" value="Minimalist"><span><i class="icon">□</i>Minimalist</span></label>
+            <label class="style"><input type="radio" name="style" value="Scandinavian"><span><i class="icon">⌂</i>Scandinavian</span></label>
+            <label class="style"><input type="radio" name="style" value="Tropical"><span><i class="icon">♧</i>Tropical</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="section-title"><span class="num">3</span> Outdoor space & budget</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="garden">Garden / outdoor space</label>
+          <input id="garden" name="garden" placeholder="e.g. small courtyard, 300 sq ft, no garden">
+        </div>
+        <div class="field">
+          <label for="vehicles">Parking spaces</label>
+          <select id="vehicles" name="vehicles">
+            <option>0</option><option selected>1</option><option>2</option><option>3+</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="budget">Budget</label>
+          <input id="budget" name="budget" placeholder="Amount and currency, if known">
+        </div>
+        <div class="field">
+          <label for="notes">Additional notes</label>
+          <textarea id="notes" name="notes" placeholder="Must-have rooms, accessibility, privacy, views, family needs…"></textarea>
+        </div>
+      </div>
+
+      <details class="ai-box">
+        <summary>Optional: connect an AI model endpoint</summary>
+        <p class="hint">Use an OpenAI-compatible endpoint you control, such as a local model server or your own backend. Do not put a private API key in this page.</p>
+        <div class="ai-controls">
+          <input id="endpoint" placeholder="Endpoint URL, e.g. https://your-server.example/v1/chat/completions">
+          <input id="model" placeholder="Model name (if required)">
+        </div>
+        <p class="warning">If no endpoint is set, the app creates three rule-based concept directions in your browser. Endpoint requests may send the project brief to that service.</p>
+      </details>
+
+      <div class="actions">
+        <button class="primary" type="submit">Generate 3 layout concepts</button>
+        <button class="secondary" type="button" id="saveBtn">Save project</button>
+        <button class="quiet" type="button" id="exportBtn">Export JSON</button>
+        <button class="quiet" type="button" id="shareBtn">Copy share link</button>
+      </div>
+    </section>
+  </form>
+
+  <section class="results" id="results" aria-live="polite">
+    <div class="result-head">
+      <div><div class="eyebrow">Your concept directions</div><h2 id="resultTitle">Three ways to plan the home</h2></div>
+      <button class="quiet" id="printBtn" type="button">Print / save PDF</button>
+    </div>
+    <div id="cards" class="cards"></div>
+    <div class="note"><strong>Concept-only:</strong> These options are planning prompts, not measured floor plans. Have a locally qualified architect or engineer check dimensions, structure, setbacks, fire safety, accessibility, climate response, and applicable regulations before design or construction.</div>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">Design cues & references</h2>
+    <p class="hint">Concepts consider site access, privacy, circulation, daylight, natural ventilation, and outdoor space. These are starting considerations; the right choices depend on local climate, site conditions, and regulations.</p>
+    <ul class="refs">
+      <li><a href="https://www.wbdg.org/do/sustainable/optimize-site" target="_blank" rel="noopener">WBDG: Optimize Site Potential</a> — orientation, natural ventilation, daylight, and landscape considerations.</li>
+      <li><a href="https://www.wbdg.org/resources/passive-solar-heating" target="_blank" rel="noopener">WBDG: Passive Solar Heating</a> — general orientation and shading guidance.</li>
+      <li><a href="https://www.wbdg.org/resources/natural-ventilation" target="_blank" rel="noopener">WBDG: Natural Ventilation</a> — opening placement and airflow considerations.</li>
+    </ul>
+  </section>
+  <footer>Projects are saved in this browser only. Export a JSON copy or share a link to transfer a brief.</footer>
+</div>
+
+<script>
+const form = document.querySelector("#brief");
+const results = document.querySelector("#results");
+const cards = document.querySelector("#cards");
+
+function projectData(){
+  return Object.fromEntries(new FormData(form).entries());
+}
+function saveProject(){
+  const data = projectData();
+  localStorage.setItem("dwelling-project", JSON.stringify(data));
+  alert("Project saved in this browser.");
+}
+function loadProject(data){
+  for(const [key,value] of Object.entries(data || {})){
+    const field = form.elements.namedItem(key);
+    if(!field) continue;
+    if(field instanceof RadioNodeList){
+      [...field].forEach(item => item.checked = item.value === value);
+    }else field.value = value;
+  }
+}
+function safeText(tag, text, className){
+  const el = document.createElement(tag);
+  if(className) el.className = className;
+  el.textContent = text || "";
+  return el;
+}
+function renderConcepts(items, sourceLabel){
+  cards.replaceChildren();
+  (items || []).slice(0,3).forEach((item,index)=>{
+    const card = document.createElement("article");
+    card.className = "concept";
+    card.append(safeText("div", sourceLabel || `OPTION ${index+1}`, "tag"));
+    card.append(safeText("h3", item.title || `Concept ${index+1}`));
+    card.append(safeText("p", item.concept || item.description || "A planning direction based on your brief."));
+    const list = document.createElement("ul");
+    (item.features || item.zoning || []).forEach(feature => list.append(safeText("li", feature)));
+    if(list.children.length) card.append(list);
+    if(item.considerations) card.append(safeText("p", "Consider: " + item.considerations));
+    cards.append(card);
+  });
+  results.style.display = "block";
+  results.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function localConcepts(d){
+  const plan = d.plan || "custom plan";
+  const storeys = d.storeys || "1";
+  const facing = d.facing && d.facing !== "Not specified" ? `${d.facing}-oriented` : "site-responsive";
+  const style = d.style || "Modern";
+  const road = d.roadSide && d.roadSide !== "Not specified" ? `road access on the ${d.roadSide.toLowerCase()}` : "the road access";
+  const plot = [d.plotWidth,d.plotLength].filter(Boolean).join(" × ") +
+    (d.plotUnit ? ` ${d.plotUnit}` : "");
+  const base = `${plan} home, ${storeys} storey/stories, ${style} character`;
+  return [
+    {title:"Courtyard focus",concept:`Organize the ${base} around a compact private outdoor room. Keep public living spaces connected to the garden and place more private rooms away from ${road}.`,
+      features:[`A clear entry sequence responding to ${road}`, "Living / dining opening toward the garden", "Bedrooms grouped in a quieter zone", `Parking spaces requested: ${d.vehicles || "1"}`],
+      considerations:"Check whether the plot shape and setbacks allow a useful courtyard."},
+    {title:"Simple, efficient bar",concept:`Use a compact, legible footprint for the ${base}. Separate day and night zones while keeping circulation direct. Treat ${facing} orientation as a prompt to study sun, shade, and local wind.`,
+      features:["Shared living spaces form the social center", "Bedrooms and bathrooms placed along a short private hall", `Built-up area target: ${d.builtArea || "not specified"} ${d.areaUnit || ""}`, `Plot dimensions: ${plot || "not specified"}`],
+      considerations:"Window placement and room depth need climate- and site-specific review."},
+    {title:"Garden edge / flexible plan",concept:`Place the main living spaces along the best garden or view edge, with a flexible room near the entry that can support work, guests, or changing needs. Adapt the ${base} to the actual site.`,
+      features:["Flexible room near the entrance", "Service spaces grouped to simplify circulation", `Garden brief: ${d.garden || "not specified"}`, `Slope: ${d.slope || "not specified"}`],
+      considerations:"A survey is needed to verify levels, access, drainage, and buildable area."}
+  ];
+}
+async function aiConcepts(d){
+  const endpoint = document.querySelector("#endpoint").value.trim();
+  const model = document.querySelector("#model").value.trim();
+  if(!endpoint) return null;
+  const prompt = `You are an early-stage residential space-planning assistant. Return exactly valid JSON, no markdown, shaped as {"concepts":[{"title":"...","concept":"...","features":["..."],"considerations":"..."}]}. Provide 3 distinct conceptual options based on the brief. Mention assumptions and trade-offs. Do not invent local code requirements, exact room dimensions, structural advice, or claim code compliance. Treat this as concept exploration only. Brief: ${JSON.stringify(d)}`;
+  const body = {messages:[{role:"user",content:prompt}],temperature:0.7};
+  if(model) body.model = model;
+  const response = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(!response.ok) throw new Error(`Endpoint returned ${response.status}`);
+  const payload = await response.json();
+  const content = payload.choices?.[0]?.message?.content || payload.output || "";
+  const parsed = JSON.parse(content.replace(/^```(?:json)?\s*/,"").replace(/\s*```$/,""));
+  return parsed.concepts;
+}
+form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = "Creating concepts…";
+  const d = projectData();
+  try{
+    const generated = await aiConcepts(d);
+    renderConcepts(generated || localConcepts(d), generated ? "AI-ASSISTED CONCEPT" : "BROWSER-GENERATED CONCEPT");
+  }catch(error){
+    renderConcepts(localConcepts(d),"BROWSER-GENERATED CONCEPT");
+    alert("The model endpoint could not be reached or returned unexpected data. Showing browser-generated concepts instead.");
+  }finally{
+    button.disabled = false;
+    button.textContent = "Generate 3 layout concepts";
+  }
+});
+document.querySelector("#saveBtn").addEventListener("click",saveProject);
+document.querySelector("#exportBtn").addEventListener("click",()=>{
+  const blob = new Blob([JSON.stringify(projectData(),null,2)],{type:"application/json"});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "house-design-brief.json";
+  link.click();
+  URL.revokeObjectURL(link.href);
+});
+document.querySelector("#shareBtn").addEventListener("click",async()=>{
+  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(projectData()))));
+  const url = `${location.origin}${location.pathname}#brief=${encoded}`;
+  try{await navigator.clipboard.writeText(url);alert("Share link copied.");}
+  catch{prompt("Copy this share link:",url);}
+});
+document.querySelector("#printBtn").addEventListener("click",()=>window.print());
+
+try{
+  const saved = localStorage.getItem("dwelling-project");
+  if(saved) loadProject(JSON.parse(saved));
+  const match = location.hash.match(/brief=([^&]+)/);
+  if(match) loadProject(JSON.parse(decodeURIComponent(escape(atob(match[1])))));
+}catch(e){ /* Ignore invalid saved/share data. */ }
+</script>
+</body>
+</html>
